@@ -1,0 +1,199 @@
+You are helping me complete a Python lab project: Day 7 — Data Foundations: Embedding & Vector Store.
+
+Goal:
+Implement the missing TODO parts for Phase 1 individual assignment so that all tests pass with `pytest tests/ -v`.
+
+Important constraints:
+
+* Do NOT modify anything inside the `tests/` folder.
+* Do NOT require OpenAI API key.
+* Do NOT require local embedding models.
+* Do NOT require ChromaDB to work.
+* Prioritize a simple, correct, in-memory implementation.
+* Keep the existing public interfaces/classes/method signatures unchanged.
+* Only edit the necessary files, mainly:
+
+  * `src/chunking.py`
+  * `src/store.py`
+  * `src/agent.py`
+* The test suite uses mock embeddings, so the implementation must work without external services.
+
+Files and tasks:
+
+1. In `src/chunking.py`, implement:
+
+A. `SentenceChunker.chunk`
+Requirements:
+
+* Return `[]` if input text is empty or whitespace.
+* Split text into sentences using punctuation boundaries such as `.`, `!`, `?`, especially followed by whitespace or newline.
+* Preserve sentence text reasonably, including punctuation.
+* Strip extra whitespace.
+* Group sentences into chunks of at most `max_sentences_per_chunk`.
+* Return `list[str]`.
+
+B. `RecursiveChunker.chunk`
+Requirements:
+
+* Return `[]` if input text is empty or whitespace.
+* Use recursive splitting with separators in priority order.
+* Default separators are already defined as:
+  `["\n\n", "\n", ". ", " ", ""]`
+* If text length is less than or equal to `chunk_size`, return `[text.strip()]`.
+* If separators are empty, gracefully fall back to fixed character splitting by `chunk_size`.
+* Return chunks as strings, no empty chunks.
+* Most chunks should stay within chunk_size when possible.
+
+C. `RecursiveChunker._split`
+Requirements:
+
+* Base case: if current text length <= chunk_size, return `[current_text.strip()]`.
+* If no separators remain, split current_text into character chunks of size `chunk_size`.
+* If separator is `""`, also split by characters.
+* Otherwise split by current separator.
+* Recurse on parts that are still too long using the remaining separators.
+* Remove empty chunks.
+
+D. `compute_similarity`
+Requirements:
+
+* Implement cosine similarity:
+  dot(a, b) / (norm(a) * norm(b))
+* Return `0.0` if either vector has zero magnitude.
+* Should pass tests for identical, orthogonal, opposite, and zero vectors.
+
+E. `ChunkingStrategyComparator.compare`
+Requirements:
+
+* Run three strategies:
+
+  * `FixedSizeChunker(chunk_size=chunk_size, overlap=0)` as `fixed_size`
+  * `SentenceChunker(...)` as `by_sentences`
+  * `RecursiveChunker(chunk_size=chunk_size)` as `recursive`
+* Return a dict with keys:
+
+  * `fixed_size`
+  * `by_sentences`
+  * `recursive`
+* Each value must be a dict with:
+
+  * `count`
+  * `avg_length`
+  * `chunks`
+* `count` should be len(chunks)
+* `avg_length` should be average character length, or 0 if no chunks.
+
+2. In `src/store.py`, implement `EmbeddingStore` as a reliable in-memory vector store.
+
+Important:
+
+* The current file attempts to import ChromaDB. For this lab, do not depend on ChromaDB. Either keep `_use_chroma = False`, or only enable ChromaDB if fully initialized safely. Tests must pass without ChromaDB.
+* Use the injected `embedding_fn` to embed both documents and queries.
+* The default `_mock_embed` should work.
+
+Implement:
+
+A. `_make_record(doc)`
+Requirements:
+
+* Input is a `Document`.
+* Compute `embedding = self._embedding_fn(doc.content)`.
+* Copy metadata from `doc.metadata`.
+* Add `metadata["doc_id"] = doc.id`.
+* Create a unique record id. It can use `doc.id` plus an internal index to avoid duplicates.
+* Return dict with at least:
+
+  * `id`
+  * `content`
+  * `metadata`
+  * `embedding`
+
+B. `_search_records(query, records, top_k)`
+Requirements:
+
+* Embed query using `self._embedding_fn(query)`.
+* Compute similarity between query embedding and each record embedding.
+* The mock embeddings are normalized, so dot product is acceptable, but cosine similarity is also fine.
+* Return a list of top_k result dicts sorted by score descending.
+* Each result should contain at least:
+
+  * `id`
+  * `content`
+  * `metadata`
+  * `score`
+
+C. `add_documents(docs)`
+Requirements:
+
+* For each document, call `_make_record`.
+* Append record to `self._store`.
+* Increase internal index safely.
+* Return None.
+
+D. `search(query, top_k=5)`
+Requirements:
+
+* Search over all stored records.
+* Return at most top_k results.
+* Results sorted by score descending.
+* Return [] if store is empty.
+
+E. `get_collection_size()`
+Requirements:
+
+* Return number of stored records.
+
+F. `search_with_filter(query, top_k=3, metadata_filter=None)`
+Requirements:
+
+* If metadata_filter is None or empty, behave like normal search.
+* Otherwise filter records before similarity search.
+* A record matches if for every key/value in metadata_filter:
+  `record["metadata"].get(key) == value`
+* Then call `_search_records` on filtered records.
+* Return at most top_k results.
+
+G. `delete_document(doc_id)`
+Requirements:
+
+* Remove all records where `record["metadata"].get("doc_id") == doc_id`.
+* Return True if at least one record was removed.
+* Return False if no matching document was found.
+
+3. In `src/agent.py`, implement `KnowledgeBaseAgent`.
+
+A. `__init__(self, store, llm_fn)`
+Requirements:
+
+* Store references:
+
+  * `self.store = store`
+  * `self.llm_fn = llm_fn`
+
+B. `answer(self, question, top_k=3)`
+Requirements:
+
+* Retrieve top-k chunks using `self.store.search(question, top_k=top_k)`.
+* Build a RAG-style prompt that includes:
+
+  * instruction
+  * retrieved context chunks
+  * user question
+* Call `self.llm_fn(prompt)`.
+* Return the LLM output as string.
+* If no chunks are found, still call the LLM with a prompt saying no relevant context was found, or return a reasonable string. But tests only require a non-empty string.
+
+After implementation:
+
+1. Run:
+   `pytest tests/ -v`
+2. If tests fail, inspect the exact failure and make the minimal fix.
+3. Do not over-engineer.
+4. After all tests pass, summarize:
+
+   * what files were changed
+   * what each implemented component does
+   * test result summary
+
+Expected outcome:
+All tests in `tests/test_solution.py` pass using mock embeddings and no API keys.

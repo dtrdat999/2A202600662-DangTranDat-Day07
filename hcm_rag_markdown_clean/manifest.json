@@ -1,0 +1,58 @@
+[
+  {
+    "filename": "01_overview_and_roles.md",
+    "title": "Tổng quan và vai trò chính trị của Hồ Chí Minh",
+    "topic": "overview",
+    "period": "1890-1969",
+    "summary": "Tổng quan về tên gọi, ngày sinh - mất, vai trò chính trị và đóng góp chung của Hồ Chí Minh."
+  },
+  {
+    "filename": "02_family_background.md",
+    "title": "Xuất thân, quê quán và gia đình",
+    "topic": "family_background",
+    "period": "1890-1906",
+    "summary": "Thông tin về quê quán, dòng họ, cha mẹ, anh chị em và những năm đầu đời của Hồ Chí Minh."
+  },
+  {
+    "filename": "03_youth_and_education.md",
+    "title": "Tuổi trẻ, học tập và quyết định ra đi",
+    "topic": "youth_and_education",
+    "period": "1906-1911",
+    "summary": "Giai đoạn học tập ở Huế, Phan Thiết, Sài Gòn và quyết định ra nước ngoài năm 1911."
+  },
+  {
+    "filename": "04_overseas_activities_1911_1923.md",
+    "title": "Hoạt động ở nước ngoài giai đoạn 1911-1923",
+    "topic": "overseas_activities",
+    "period": "1911-1923",
+    "summary": "Hành trình ở Pháp, Hoa Kỳ, Anh, hoạt động tại Pháp, Hội nghị Versailles, Nguyễn Ái Quốc và giai đoạn tiếp cận chủ nghĩa cộng sản."
+  },
+  {
+    "filename": "05_revolutionary_activities_1924_1941.md",
+    "title": "Hoạt động cách mạng giai đoạn 1924-1941",
+    "topic": "revolutionary_activities",
+    "period": "1924-1941",
+    "summary": "Hoạt động ở Trung Quốc, Thái Lan, thành lập tổ chức cách mạng, thành lập Đảng Cộng sản Việt Nam và trở về sát biên giới Việt Nam."
+  },
+  {
+    "filename": "06_return_to_vietnam_and_independence_1941_1945.md",
+    "title": "Trở về Việt Nam, Việt Minh và độc lập 1941-1945",
+    "topic": "return_vietnam_independence",
+    "period": "1941-1945",
+    "summary": "Pác Bó, Việt Minh, tên Hồ Chí Minh, giai đoạn bị giam ở Trung Quốc, quan hệ với OSS, Tân Trào và Tuyên ngôn Độc lập."
+  },
+  {
+    "filename": "07_leadership_and_war_1945_1969.md",
+    "title": "Giai đoạn lãnh đạo, chiến tranh và cuối đời 1945-1969",
+    "topic": "leadership_and_war",
+    "period": "1945-1969",
+    "summary": "Vai trò lãnh đạo sau độc lập, chính phủ đầu tiên, kháng chiến, giai đoạn sau 1954, sức khỏe và qua đời."
+  },
+  {
+    "filename": "08_personal_life_thought_legacy_and_works.md",
+    "title": "Cuộc sống cá nhân, tư tưởng, di sản và tác phẩm",
+    "topic": "personal_life_thought_legacy_works",
+    "period": "1920-1976",
+    "summary": "Thông tin về cuộc sống cá nhân, tư tưởng Hồ Chí Minh, tác phẩm, tên gọi, di sản và các hình thức tưởng niệm."
+  }
+]
